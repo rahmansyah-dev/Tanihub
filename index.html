@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaniVoice – Suara Tani, Tumbuh Bersama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'teal-green': '#2DB87A',
+            'teal-green-dark': '#1E9A63',
+            'teal-green-light': '#E6F9F0',
+            'sky-blue': '#3BA0C8',
+            'sky-blue-light': '#E8F5FB',
+            'cream': '#FAFDF8',
+            'dark': '#0F2318',
+            'mid': '#1A3A28',
+          },
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 2.5s cubic-bezier(0.4,0,0.6,1) infinite',
+            'float': 'float 3s ease-in-out infinite',
+            'wave': 'wave 1.8s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* Navbar */
+    #navbar {
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    /* Pulse ring CTA */
+    .pulse-ring {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pulse-ring::before,
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: rgba(45,184,122,0.3);
+      animation: ripple 2.2s ease-out infinite;
+    }
+    .pulse-ring::after {
+      animation-delay: 1.1s;
+    }
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    /* Card hover */
+    .step-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(45,184,122,0.15);
+    }
+
+    .feature-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(59,160,200,0.13);
+      border-color: #3BA0C8;
+    }
+
+    /* Phone mockup animation */
+    .phone-float {
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    /* SDG badge */
+    .sdg-card {
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .sdg-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #2DB87A; border-radius: 4px; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #2DB87A 0%, #3BA0C8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* WA chat bubble */
+    .chat-bubble-right {
+      background: #DCF8C6;
+      border-radius: 12px 0 12px 12px;
+      position: relative;
+    }
+    .chat-bubble-left {
+      background: #ffffff;
+      border-radius: 0 12px 12px 12px;
+      position: relative;
+    }
+    .chat-bubble-bot {
+      background: linear-gradient(135deg, #E8F5FB 0%, #f0fdf4 100%);
+      border-radius: 0 12px 12px 12px;
+      border-left: 3px solid #2DB87A;
+    }
+
+    /* Voice note bar */
+    .voice-bar {
+      height: 3px;
+      background: #2DB87A;
+      border-radius: 2px;
+      display: inline-block;
+      animation: voicebar 1s ease-in-out infinite alternate;
+    }
+    @keyframes voicebar {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(2.5); }
+    }
+
+    /* Connector line */
+    .step-connector {
+      position: absolute;
+      top: 50%;
+      right: -30px;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #2DB87A, #3BA0C8);
+      z-index: 0;
+    }
+
+    @media (max-width: 768px) {
+      .step-connector { display: none; }
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transition: max-height 0.3s ease, opacity 0.3s;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Hero section bg */
+    .hero-bg {
+      background: linear-gradient(160deg, #FAFDF8 0%, #EBF9F2 40%, #E8F5FB 100%);
+    }
+
+    /* Section divider wave */
+    .wave-divider {
+      fill: #FAFDF8;
+    }
+  </style>
+</head>
+<body class="bg-cream text-dark overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 flex-shrink-0">
+        <!-- TaniVoice SVG Logo – "The Resonating Sprout" -->
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sprout leaf body -->
+          <path d="M20 34 C20 34 12 28 12 20 C12 13 16 10 20 10 C24 10 28 13 28 20 C28 28 20 34 20 34Z" fill="#2DB87A" opacity="0.15"/>
+          <path d="M20 34 L20 14" stroke="#2DB87A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 22 C17 22 14 19 14 16 C17 16 20 19 20 22Z" fill="#2DB87A"/>
+          <path d="M20 18 C23 18 26 15 26 12 C23 12 20 15 20 18Z" fill="#2DB87A"/>
+          <!-- Sound waves emanating upward from leaf -->
+          <path d="M14 10 C12 8 12 5 14 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 8 C20 6 20 4 20 2" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M26 10 C28 8 28 5 26 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <!-- Larger outer wave arcs -->
+          <path d="M11 12 C8 9 8 4 11 1" stroke="#3BA0C8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <path d="M29 12 C32 9 32 4 29 1" stroke="#3BA0C8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6"/>
+        </svg>
+        <span class="text-xl font-bold text-dark leading-none">
+          Tan<span style="color:#3BA0C8;">i</span>Voice
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="#beranda" class="text-gray-600 hover:text-teal-green transition-colors">Beranda</a>
+        <a href="#cara-kerja" class="text-gray-600 hover:text-teal-green transition-colors">Cara Kerja</a>
+        <a href="#fitur" class="text-gray-600 hover:text-teal-green transition-colors">Fitur Premium</a>
+        <a href="#sdgs" class="text-gray-600 hover:text-teal-green transition-colors">Dampak SDGs</a>
+        <a href="#kontak" class="text-gray-600 hover:text-teal-green transition-colors">Kontak</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="https://wa.me/6281234567890" target="_blank"
+           class="bg-teal-green hover:bg-teal-green-dark text-white px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-green-200 hover:-translate-y-0.5 flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.523 5.818L0 24l6.335-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.727.885.918-3.629-.234-.373A9.773 9.773 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+          Hubungkan ke WhatsApp
+        </a>
+      </div>
+
+      <!-- Mobile burger -->
+      <button onclick="toggleMenu()" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-teal-green">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-white rounded-2xl shadow-xl mt-2 mb-3 px-4 py-2">
+      <a href="#beranda" onclick="toggleMenu()" class="block py-3 text-sm font-medium text-gray-700 border-b border-gray-100">Beranda</a>
+      <a href="#cara-kerja" onclick="toggleMenu()" class="block py-3 text-sm font-medium text-gray-700 border-b border-gray-100">Cara Kerja</a>
+      <a href="#fitur" onclick="toggleMenu()" class="block py-3 text-sm font-medium text-gray-700 border-b border-gray-100">Fitur Premium</a>
+      <a href="#sdgs" onclick="toggleMenu()" class="block py-3 text-sm font-medium text-gray-700 border-b border-gray-100">Dampak SDGs</a>
+      <a href="#kontak" onclick="toggleMenu()" class="block py-3 text-sm font-medium text-gray-700">Kontak</a>
+      <a href="https://wa.me/6281234567890" target="_blank"
+         class="mt-3 mb-2 block text-center bg-teal-green text-white px-5 py-2.5 rounded-full text-sm font-semibold">
+        Hubungkan ke WhatsApp
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════ -->
+<section id="beranda" class="hero-bg min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: Text -->
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 bg-teal-green-light border border-teal-green/20 px-4 py-1.5 rounded-full text-xs font-semibold text-teal-green-dark tracking-wide">
+          <span class="w-2 h-2 bg-teal-green rounded-full animate-pulse"></span>
+          🌾 Inovasi Agritech #1 Jawa Timur
+        </div>
+
+        <!-- Hero Logo SVG large -->
+        <div class="flex items-center gap-3 mb-2">
+          <svg width="56" height="56" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 34 C20 34 12 28 12 20 C12 13 16 10 20 10 C24 10 28 13 28 20 C28 28 20 34 20 34Z" fill="#2DB87A" opacity="0.15"/>
+            <path d="M20 34 L20 14" stroke="#2DB87A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 22 C17 22 14 19 14 16 C17 16 20 19 20 22Z" fill="#2DB87A"/>
+            <path d="M20 18 C23 18 26 15 26 12 C23 12 20 15 20 18Z" fill="#2DB87A"/>
+            <path d="M14 10 C12 8 12 5 14 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M20 8 C20 6 20 4 20 2" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M26 10 C28 8 28 5 26 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M11 12 C8 9 8 4 11 1" stroke="#3BA0C8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M29 12 C32 9 32 4 29 1" stroke="#3BA0C8" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.6"/>
+          </svg>
+          <span class="text-3xl font-black text-dark">Tan<span style="color:#3BA0C8;">i</span>Voice</span>
+        </div>
+
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black text-dark leading-tight">
+          Tanaman Sakit?<br/>
+          <span class="gradient-text">Kirimi WhatsApp</span><br/>
+          <span class="text-3xl lg:text-4xl font-bold text-gray-600">— Sembuh Tanpa Download Aplikasi</span>
+        </h1>
+
+        <p class="text-lg text-gray-500 font-medium italic">"Suara Tani, Tumbuh Bersama"</p>
+
+        <p class="text-base text-gray-600 leading-relaxed max-w-lg">
+          Cukup kirim <strong class="text-teal-green">pesan suara bahasa daerah</strong> atau <strong class="text-sky-blue">foto tanaman</strong> via WhatsApp, dan dapatkan diagnosis hama + rekomendasi pupuk presisi dari AI dalam hitungan detik. Tersedia juga penyuluh ahli siap membantu 24/7.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <!-- Main CTA with pulse -->
+          <div class="pulse-ring">
+            <a href="https://wa.me/6281234567890" target="_blank"
+               class="relative z-10 inline-flex items-center gap-3 bg-teal-green hover:bg-teal-green-dark text-white px-7 py-4 rounded-full text-base font-bold transition-all duration-200 hover:shadow-2xl hover:shadow-green-200 hover:-translate-y-1">
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.523 5.818L0 24l6.335-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.727.885.918-3.629-.234-.373A9.773 9.773 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+              Mulai Konsultasi Gratis Sekarang
+            </a>
+          </div>
+          <a href="#cara-kerja"
+             class="inline-flex items-center gap-2 border-2 border-teal-green text-teal-green px-6 py-4 rounded-full text-base font-semibold hover:bg-teal-green hover:text-white transition-all duration-200">
+            Lihat Cara Kerja
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-gray-500 font-medium">
+          <span class="flex items-center gap-1.5"><span class="text-teal-green">✓</span> Tanpa Download Aplikasi</span>
+          <span class="flex items-center gap-1.5"><span class="text-teal-green">✓</span> Bahasa Daerah & Suara</span>
+          <span class="flex items-center gap-1.5"><span class="text-teal-green">✓</span> Penyuluh Manusia 24/7</span>
+          <span class="flex items-center gap-1.5"><span class="text-teal-green">✓</span> GRATIS untuk Petani</span>
+        </div>
+      </div>
+
+      <!-- Right: WhatsApp Mockup -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="phone-float relative">
+          <!-- Phone frame -->
+          <div class="relative w-[300px] sm:w-[320px] mx-auto">
+            <!-- Outer frame -->
+            <div class="bg-gray-900 rounded-[44px] p-3 shadow-2xl shadow-gray-400/30">
+              <!-- Screen -->
+              <div class="bg-gray-100 rounded-[36px] overflow-hidden" style="height: 620px;">
+
+                <!-- WA Status Bar -->
+                <div class="bg-teal-green px-4 pt-3 pb-0">
+                  <div class="flex items-center justify-between text-white text-xs mb-2">
+                    <span class="font-semibold">9:41</span>
+                    <div class="flex items-center gap-1">
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                    </div>
+                  </div>
+                  <!-- Chat header -->
+                  <div class="flex items-center gap-3 pb-3">
+                    <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-sm">🌾</div>
+                    <div class="flex-1">
+                      <p class="text-white text-sm font-semibold leading-tight">TaniVoice – Diagnosis AI</p>
+                      <p class="text-green-200 text-xs">● Online • Respons instan</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chat wallpaper -->
+                <div class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5" style="height: 480px; background: #E5DDD5 url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9b99a' fill-opacity='0.08'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10S0 14.5 0 20s4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E\");">
+
+                  <!-- Date -->
+                  <div class="flex justify-center"><span class="bg-white/60 text-gray-500 text-xs px-3 py-1 rounded-full">Hari ini, 15 Juni 2026</span></div>
+
+                  <!-- Petani message with photo -->
+                  <div class="flex justify-end">
+                    <div class="chat-bubble-right p-2.5 max-w-[75%] shadow-sm">
+                      <div class="bg-gray-300 rounded-lg w-full h-20 mb-1.5 overflow-hidden flex items-center justify-center text-3xl">🌿</div>
+                      <p class="text-gray-800 text-xs">Slamat siang, daun padi saya mulai menguning dan ada bercak coklat. Tolong bantu diagnosa 🙏</p>
+                      <p class="text-gray-400 text-right text-xs mt-1">09:41 ✓✓</p>
+                    </div>
+                  </div>
+
+                  <!-- Voice note -->
+                  <div class="flex justify-end">
+                    <div class="chat-bubble-right p-2.5 max-w-[75%] shadow-sm flex items-center gap-2">
+                      <div class="w-8 h-8 bg-teal-green rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V6zm6 6c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                      </div>
+                      <div class="flex gap-0.5 items-end h-5">
+                        <div class="voice-bar w-1" style="height:8px; animation-delay:0s"></div>
+                        <div class="voice-bar w-1" style="height:14px; animation-delay:0.1s"></div>
+                        <div class="voice-bar w-1" style="height:6px; animation-delay:0.2s"></div>
+                        <div class="voice-bar w-1" style="height:18px; animation-delay:0.3s"></div>
+                        <div class="voice-bar w-1" style="height:10px; animation-delay:0.4s"></div>
+                        <div class="voice-bar w-1" style="height:16px; animation-delay:0.5s"></div>
+                        <div class="voice-bar w-1" style="height:8px; animation-delay:0.6s"></div>
+                        <div class="voice-bar w-1" style="height:12px; animation-delay:0.7s"></div>
+                      </div>
+                      <span class="text-gray-500 text-xs">0:12</span>
+                    </div>
+                  </div>
+
+                  <!-- AI Bot response -->
+                  <div class="flex justify-start gap-1.5">
+                    <div class="w-6 h-6 bg-teal-green rounded-full flex-shrink-0 flex items-center justify-center text-xs mt-1">🤖</div>
+                    <div class="chat-bubble-bot p-2.5 max-w-[80%] shadow-sm">
+                      <p class="text-xs font-bold text-teal-green mb-1">TaniVoice AI</p>
+                      <p class="text-gray-800 text-xs leading-relaxed">🔍 <strong>Diagnosis:</strong> Blast Padi (95% akurat)</p>
+                      <p class="text-gray-700 text-xs mt-1">💊 <strong>Solusi:</strong> Fungisida Tricyclazole 75% WP, 1.5g/liter air. Semprot sore hari 2x seminggu.</p>
+                      <p class="text-gray-700 text-xs mt-1">🏪 Tersedia di <strong>Kios Pak Hasan</strong> – 0.8 km dari lokasi Anda.</p>
+                      <div class="mt-2 bg-teal-green/10 rounded-lg p-1.5 text-xs text-teal-green-dark font-medium">
+                        💬 Kurang yakin? Ketik <strong>"Minta Ahli"</strong>
+                      </div>
+                      <p class="text-gray-400 text-right text-xs mt-1">09:42</p>
+                    </div>
+                  </div>
+
+                  <!-- Petani minta ahli -->
+                  <div class="flex justify-end">
+                    <div class="chat-bubble-right p-2 max-w-[60%] shadow-sm">
+                      <p class="text-gray-800 text-xs">Minta Ahli 🙏</p>
+                      <p class="text-gray-400 text-right text-xs">09:43 ✓✓</p>
+                    </div>
+                  </div>
+
+                  <!-- Ahli agronomi join -->
+                  <div class="flex justify-center"><span class="bg-teal-green/15 text-teal-green-dark text-xs px-3 py-1 rounded-full font-medium">✅ Pak Ahmad (Penyuluh) bergabung</span></div>
+
+                  <div class="flex justify-start gap-1.5">
+                    <div class="w-6 h-6 bg-sky-blue rounded-full flex-shrink-0 flex items-center justify-center text-xs mt-1">👨</div>
+                    <div class="chat-bubble-left p-2.5 max-w-[80%] shadow-sm">
+                      <p class="text-xs font-bold text-sky-blue mb-1">Pak Ahmad – Penyuluh PPL</p>
+                      <p class="text-gray-800 text-xs">Selamat siang Pak Budi! Foto tanamannya sudah saya cek. Diagnosis AI sudah tepat. Saya rekomendasikan semprot pagi hari agar lebih efektif ya 👍</p>
+                      <p class="text-gray-400 text-right text-xs mt-1">09:45</p>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- WA Input bar -->
+                <div class="bg-gray-200 px-2 py-2 flex items-center gap-2">
+                  <div class="flex-1 bg-white rounded-full px-3 py-1.5 text-xs text-gray-400">Ketik pesan...</div>
+                  <div class="w-7 h-7 bg-teal-green rounded-full flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/><path d="M19 12h-2c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-2.08c3.39-.49 6-3.39 6-6.92z"/></svg>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <!-- Phone notch/camera -->
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 w-20 h-6 bg-gray-900 rounded-full z-10"></div>
+            <!-- Side button -->
+            <div class="absolute right-0 top-24 w-1 h-12 bg-gray-700 rounded-r-sm"></div>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="absolute -left-6 top-16 bg-white rounded-2xl shadow-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-gray-700 animate-bounce" style="animation-delay:0.5s; animation-duration:2s;">
+            <span class="text-lg">🤖</span>
+            <div>
+              <p class="text-teal-green font-bold">95% Akurat</p>
+              <p class="text-gray-400 font-normal">AI Diagnosis</p>
+            </div>
+          </div>
+          <div class="absolute -right-4 bottom-24 bg-white rounded-2xl shadow-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold animate-bounce" style="animation-delay:1.2s; animation-duration:2s;">
+            <span class="text-lg">⚡</span>
+            <div>
+              <p class="text-sky-blue font-bold">3 Detik</p>
+              <p class="text-gray-400 font-normal">Respons AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════ -->
+<div class="bg-dark py-8">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div>
+      <p class="text-3xl font-black text-teal-green">5.000+</p>
+      <p class="text-gray-300 text-sm mt-1">Petani Terbantu</p>
+    </div>
+    <div>
+      <p class="text-3xl font-black text-teal-green">98%</p>
+      <p class="text-gray-300 text-sm mt-1">Kepuasan Petani</p>
+    </div>
+    <div>
+      <p class="text-3xl font-black text-teal-green">&lt;5 Dtk</p>
+      <p class="text-gray-300 text-sm mt-1">Rata-rata Respons</p>
+    </div>
+    <div>
+      <p class="text-3xl font-black text-teal-green">47 Kab.</p>
+      <p class="text-gray-300 text-sm mt-1">Area Jangkauan</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     CARA KERJA – THE HYBRID FLOW
+═══════════════════════════════════════ -->
+<section id="cara-kerja" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-sky-blue-light text-sky-blue px-4 py-1.5 rounded-full text-xs font-semibold mb-4">Cara Kerja</div>
+      <h2 class="text-3xl lg:text-4xl font-black text-dark">Tiga Langkah Mudah — <span class="gradient-text">Tanpa Ribet</span></h2>
+      <p class="text-gray-500 mt-3 max-w-xl mx-auto">Dari pertanyaan ke solusi, semua dalam satu ruang obrolan WhatsApp yang sudah Pak Tani kenal.</p>
+    </div>
+
+    <div class="relative grid md:grid-cols-3 gap-8">
+
+      <!-- Step 1 -->
+      <div class="step-card bg-teal-green-light rounded-3xl p-7 border border-teal-green/10 relative">
+        <div class="w-14 h-14 bg-teal-green rounded-2xl flex items-center justify-center text-white text-2xl mb-5 shadow-md shadow-green-200">📸</div>
+        <div class="absolute top-6 right-6 text-5xl font-black text-teal-green/10">01</div>
+        <h3 class="text-lg font-bold text-dark mb-3">Kirim Foto atau Voice Note</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Cukup buka WhatsApp → chat ke nomor TaniVoice. Foto tanaman yang sakit, atau rekam pesan suara dalam bahasa Jawa, Sunda, atau Indonesia. Selesai.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="bg-white text-teal-green border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">📷 Foto Tanaman</span>
+          <span class="bg-white text-teal-green border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">🎙️ Pesan Suara</span>
+          <span class="bg-white text-teal-green border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">💬 Teks Bebas</span>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="hidden md:flex absolute top-1/2 left-1/3 -translate-y-1/2 -translate-x-1/2 z-10 text-2xl">
+        <span class="text-teal-green font-bold">→</span>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card bg-sky-blue-light rounded-3xl p-7 border border-sky-blue/10 relative">
+        <div class="w-14 h-14 bg-sky-blue rounded-2xl flex items-center justify-center text-white text-2xl mb-5 shadow-md shadow-blue-200">⚡</div>
+        <div class="absolute top-6 right-6 text-5xl font-black text-sky-blue/10">02</div>
+        <h3 class="text-lg font-bold text-dark mb-3">AI Balas dalam 3 Detik</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          AI TaniVoice menganalisis foto dan suara Anda secara bersamaan. Dalam hitungan detik, Anda mendapat diagnosis penyakit beserta rekomendasi pestisida/pupuk dan kios terdekat.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="bg-white text-sky-blue border border-sky-blue/20 text-xs px-3 py-1 rounded-full font-medium">🔬 Diagnosis Hama</span>
+          <span class="bg-white text-sky-blue border border-sky-blue/20 text-xs px-3 py-1 rounded-full font-medium">💊 Dosis Tepat</span>
+          <span class="bg-white text-sky-blue border border-sky-blue/20 text-xs px-3 py-1 rounded-full font-medium">🏪 Kios Lokal</span>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="hidden md:flex absolute top-1/2 left-2/3 -translate-y-1/2 -translate-x-1/2 z-10 text-2xl">
+        <span class="gradient-text font-bold">→</span>
+      </div>
+
+      <!-- Step 3 Hybrid -->
+      <div class="step-card rounded-3xl p-7 border-2 border-teal-green relative overflow-hidden" style="background: linear-gradient(135deg, #E6F9F0 0%, #E8F5FB 100%)">
+        <div class="absolute inset-0 opacity-5">
+          <svg viewBox="0 0 200 200" fill="none"><circle cx="150" cy="50" r="80" fill="#2DB87A"/><circle cx="50" cy="150" r="60" fill="#3BA0C8"/></svg>
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl mb-5 shadow-lg" style="background: linear-gradient(135deg, #2DB87A, #3BA0C8)">👨‍🌾</div>
+          <div class="absolute top-0 right-0 bg-teal-green text-white text-xs px-3 py-1 rounded-bl-2xl font-bold">HIBRIDA</div>
+          <h3 class="text-lg font-bold text-dark mb-3">Masih Ragu? Eskalasi ke Ahli</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Jika kurang puas dengan jawaban AI, cukup ketik <strong>"Minta Ahli"</strong> dan penyuluh agronomi berpengalaman langsung bergabung ke room WhatsApp yang sama — tanpa pindah aplikasi.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-white/80 text-teal-green-dark border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">🧑‍💼 Penyuluh PPL</span>
+            <span class="bg-white/80 text-teal-green-dark border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">💬 WA Yang Sama</span>
+            <span class="bg-white/80 text-teal-green-dark border border-teal-green/20 text-xs px-3 py-1 rounded-full font-medium">🌐 24/7</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA mini -->
+    <div class="text-center mt-14">
+      <a href="https://wa.me/6281234567890" target="_blank"
+         class="inline-flex items-center gap-2 bg-teal-green hover:bg-teal-green-dark text-white px-8 py-4 rounded-full text-base font-bold transition-all hover:shadow-xl hover:shadow-green-200 hover:-translate-y-1">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.523 5.818L0 24l6.335-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.727.885.918-3.629-.234-.373A9.773 9.773 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        Coba Sekarang — Gratis untuk Petani
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FITUR PREMIUM – GAPOKTAN PRO
+═══════════════════════════════════════ -->
+<section id="fitur" class="py-24" style="background: linear-gradient(160deg, #0F2318 0%, #1a3d2a 100%)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-4">
+      <div class="inline-flex items-center gap-2 bg-teal-green/20 text-teal-green px-4 py-1.5 rounded-full text-xs font-semibold mb-4">Gapoktan Pro</div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left text -->
+      <div>
+        <h2 class="text-3xl lg:text-4xl font-black text-white leading-tight">
+          Fitur Premium Tetap<br/>
+          <span class="gradient-text">Dinikmati di WhatsApp</span>
+        </h2>
+        <p class="text-gray-300 mt-4 leading-relaxed">
+          Tidak perlu aplikasi tambahan. Bayar premium via <strong class="text-white">QRIS di dalam WhatsApp</strong> menggunakan WA Flows, dan langsung nikmati manfaat eksklusif untuk kelompok tani Anda.
+        </p>
+
+        <!-- Payment badge -->
+        <div class="mt-6 inline-flex items-center gap-3 bg-white/10 border border-white/10 rounded-2xl px-5 py-3">
+          <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-lg">💳</div>
+          <div>
+            <p class="text-white font-semibold text-sm">Bayar via QRIS</p>
+            <p class="text-gray-400 text-xs">Langsung di dalam WhatsApp</p>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="mt-5 bg-teal-green/10 border border-teal-green/20 rounded-2xl p-5">
+          <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">Harga Gapoktan Pro</p>
+          <div class="flex items-end gap-2">
+            <span class="text-4xl font-black text-white">Rp25.000</span>
+            <span class="text-gray-400 mb-1">/bulan/anggota</span>
+          </div>
+          <p class="text-teal-green text-sm mt-2 font-medium">✓ Bisa didaftarkan per kelompok tani</p>
+        </div>
+      </div>
+
+      <!-- Right: Feature cards -->
+      <div class="space-y-4">
+
+        <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 cursor-default">
+          <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style="background: linear-gradient(135deg, #2DB87A22, #2DB87A44);">👨‍⚕️</div>
+          <div>
+            <h4 class="text-white font-bold mb-1">Prioritas Konsultasi Ahli</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">Eskalasi cepat ke penyuluh manusia tanpa antri. Penanganan prioritas dalam 60 detik, termasuk konsultasi video call WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 cursor-default">
+          <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style="background: linear-gradient(135deg, #3BA0C822, #3BA0C844);">🛰️</div>
+          <div>
+            <h4 class="text-white font-bold mb-1">Prediksi Cuaca & Citra Satelit</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">Prakiraan cuaca hiper-lokal presisi tingkat kecamatan selama 14 hari ke depan, dilengkapi analisis kesehatan lahan dari citra satelit.</p>
+          </div>
+        </div>
+
+        <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 cursor-default">
+          <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style="background: linear-gradient(135deg, #f59e0b22, #f59e0b44);">📈</div>
+          <div>
+            <h4 class="text-white font-bold mb-1">Ramalan Harga Pasar Masa Depan</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">AI memprediksi harga komoditas 30-90 hari ke depan agar Anda bisa jual di waktu terbaik dan tidak lagi dimainkan tengkulak.</p>
+          </div>
+        </div>
+
+        <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 cursor-default">
+          <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style="background: linear-gradient(135deg, #8b5cf622, #8b5cf644);">🏦</div>
+          <div>
+            <h4 class="text-white font-bold mb-1">Akses Modal & KUR Digital</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">Koneksi langsung ke lembaga keuangan mitra dan BRI Agro. Ajukan KUR cukup dari WhatsApp dengan dokumen digital otomatis.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     DAMPAK SDGs
+═══════════════════════════════════════ -->
+<section id="sdgs" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-teal-green-light text-teal-green px-4 py-1.5 rounded-full text-xs font-semibold mb-4">🌍 Komitmen Global</div>
+      <h2 class="text-3xl lg:text-4xl font-black text-dark">Dampak Sosial <span class="gradient-text">SDGs</span></h2>
+      <p class="text-gray-500 mt-3 max-w-xl mx-auto">TaniVoice bukan sekadar produk teknologi — ini adalah gerakan inklusivitas digital untuk petani Indonesia.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- SDG 2 -->
+      <div class="sdg-card bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-4" style="background:#DDA63A;">🌾</div>
+        <div class="inline-flex items-center gap-1 bg-yellow-400/30 text-yellow-800 text-xs font-bold px-2.5 py-1 rounded-full mb-3">SDG 2</div>
+        <h4 class="font-black text-dark text-base mb-2">Zero Hunger</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Cegah gagal panen instan lewat WhatsApp untuk stabilitas pangan dan ketahanan desa.</p>
+      </div>
+
+      <!-- SDG 8 -->
+      <div class="sdg-card bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-4" style="background:#A21942;">💼</div>
+        <div class="inline-flex items-center gap-1 bg-red-400/30 text-red-800 text-xs font-bold px-2.5 py-1 rounded-full mb-3">SDG 8</div>
+        <h4 class="font-black text-dark text-base mb-2">Decent Work & Growth</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Naikkan omzet kios desa dan permudah akses modal petani kecil secara digital.</p>
+      </div>
+
+      <!-- SDG 9 -->
+      <div class="sdg-card bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-4" style="background:#FD6925;">🏗️</div>
+        <div class="inline-flex items-center gap-1 bg-orange-400/30 text-orange-800 text-xs font-bold px-2.5 py-1 rounded-full mb-3">SDG 9</div>
+        <h4 class="font-black text-dark text-base mb-2">Industry & Innovation</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Bawa teknologi AI canggih ke dalam kesederhanaan WhatsApp yang sudah dikuasai petani.</p>
+      </div>
+
+      <!-- SDG 10 -->
+      <div class="sdg-card bg-gradient-to-br from-pink-50 to-pink-100 border border-pink-200 rounded-3xl p-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-4" style="background:#DD1367;">🤝</div>
+        <div class="inline-flex items-center gap-1 bg-pink-400/30 text-pink-800 text-xs font-bold px-2.5 py-1 rounded-full mb-3">SDG 10</div>
+        <h4 class="font-black text-dark text-base mb-2">Reduced Inequalities</h4>
+        <p class="text-gray-600 text-sm leading-relaxed">Akses AI lewat pesan suara — inklusif untuk petani tradisional tanpa melek digital.</p>
+      </div>
+
+    </div>
+
+    <!-- Quote -->
+    <div class="mt-14 bg-gradient-to-r from-teal-green-light to-sky-blue-light rounded-3xl p-8 text-center">
+      <p class="text-xl font-bold text-dark italic">"Digitalisasi pertanian bukan tentang siapa yang punya smartphone terbaru — tapi tentang siapa yang punya solusi ketika tanaman sakit."</p>
+      <p class="text-teal-green font-semibold mt-3">— Tim Pendiri TaniVoice, Ngoro, Jawa Timur</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     KONTAK & CTA FINAL
+═══════════════════════════════════════ -->
+<section id="kontak" class="py-24 bg-cream">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-teal-green-light text-teal-green px-4 py-1.5 rounded-full text-xs font-semibold mb-5">Hubungi Kami</div>
+        <h2 class="text-3xl font-black text-dark leading-tight mb-4">Siap Bergabung atau<br/><span class="gradient-text">Bermitra dengan TaniVoice?</span></h2>
+        <p class="text-gray-500 text-base leading-relaxed mb-8">
+          Baik Anda petani yang ingin coba gratis, ketua Gapoktan yang butuh solusi, atau korporasi agribisnis yang mencari mitra teknologi — kami siap melayani.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-teal-green-light rounded-xl flex items-center justify-center flex-shrink-0 text-teal-green">📍</div>
+            <div>
+              <p class="font-semibold text-dark">Alamat Operasional</p>
+              <p class="text-gray-500 text-sm">Jl. Raya Ngoro, Kecamatan Ngoro,<br/>Mojokerto, Jawa Timur 61385</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-teal-green-light rounded-xl flex items-center justify-center flex-shrink-0 text-teal-green">📧</div>
+            <div>
+              <p class="font-semibold text-dark">Email</p>
+              <a href="mailto:halo@tanivoice.id" class="text-teal-green text-sm hover:underline">halo@tanivoice.id</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-teal-green-light rounded-xl flex items-center justify-center flex-shrink-0 text-teal-green">📱</div>
+            <div>
+              <p class="font-semibold text-dark">WhatsApp Business</p>
+              <a href="https://wa.me/6281234567890" class="text-teal-green text-sm hover:underline">+62 812-3456-7890</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social icons -->
+        <div class="flex items-center gap-3 mt-7">
+          <a href="#" class="w-10 h-10 bg-teal-green rounded-xl flex items-center justify-center text-white hover:bg-teal-green-dark transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 bg-sky-blue rounded-xl flex items-center justify-center text-white hover:opacity-80 transition-opacity">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 bg-dark rounded-xl flex items-center justify-center text-white hover:bg-gray-700 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center text-white hover:bg-red-600 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: CTA card -->
+      <div class="bg-gradient-to-br from-teal-green to-sky-blue rounded-3xl p-8 text-white text-center shadow-2xl shadow-green-200">
+        <div class="text-5xl mb-4">🌾</div>
+        <h3 class="text-2xl font-black mb-3">Mulai Sekarang — Gratis!</h3>
+        <p class="text-green-100 text-sm leading-relaxed mb-6">Ribuan petani Jawa Timur sudah merasakan manfaatnya. Giliran Anda — tanpa biaya, tanpa download, tanpa ribet.</p>
+        <a href="https://wa.me/6281234567890?text=Halo%20TaniVoice%2C%20saya%20ingin%20konsultasi%20gratis" target="_blank"
+           class="inline-flex items-center gap-2 bg-white text-teal-green font-bold px-7 py-3.5 rounded-full text-sm hover:shadow-xl transition-all hover:-translate-y-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.523 5.818L0 24l6.335-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.727.885.918-3.629-.234-.373A9.773 9.773 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+          Chat WhatsApp Sekarang
+        </a>
+        <p class="text-green-200 text-xs mt-4">Respons rata-rata kurang dari 5 detik</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer class="bg-dark pt-12 pb-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <a href="#" class="flex items-center gap-2 mb-4">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 34 C20 34 12 28 12 20 C12 13 16 10 20 10 C24 10 28 13 28 20 C28 28 20 34 20 34Z" fill="#2DB87A" opacity="0.2"/>
+            <path d="M20 34 L20 14" stroke="#2DB87A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 22 C17 22 14 19 14 16 C17 16 20 19 20 22Z" fill="#2DB87A"/>
+            <path d="M20 18 C23 18 26 15 26 12 C23 12 20 15 20 18Z" fill="#2DB87A"/>
+            <path d="M14 10 C12 8 12 5 14 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M20 8 C20 6 20 4 20 2" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M26 10 C28 8 28 5 26 3" stroke="#3BA0C8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="text-xl font-bold text-white">Tan<span style="color:#3BA0C8">i</span>Voice</span>
+        </a>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+          Inovasi digitalisasi pertanian inklusif berbasis AI Hibrida yang diintegrasikan langsung ke dalam WhatsApp Business API. Bridging AI and Humanity.
+        </p>
+
+        <!-- Meta badge -->
+        <div class="mt-5 inline-flex items-center gap-2.5 bg-white/5 border border-green-500/30 rounded-xl px-4 py-2.5">
+          <div class="w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </div>
+          <div>
+            <p class="text-white text-xs font-bold leading-tight">Official Meta Business Partner</p>
+            <div class="flex items-center gap-1 mt-0.5">
+              <svg class="w-3 h-3 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              <span class="text-green-400 text-xs font-semibold">Verified Green Tick ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div>
+        <h5 class="text-white font-bold mb-4 text-sm">Navigasi</h5>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li><a href="#beranda" class="hover:text-teal-green transition-colors">Beranda</a></li>
+          <li><a href="#cara-kerja" class="hover:text-teal-green transition-colors">Cara Kerja</a></li>
+          <li><a href="#fitur" class="hover:text-teal-green transition-colors">Fitur Premium</a></li>
+          <li><a href="#sdgs" class="hover:text-teal-green transition-colors">Dampak SDGs</a></li>
+          <li><a href="#kontak" class="hover:text-teal-green transition-colors">Kontak</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h5 class="text-white font-bold mb-4 text-sm">Operasional</h5>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li class="flex gap-2"><span>📍</span><span>Ngoro, Mojokerto,<br/>Jawa Timur</span></li>
+          <li class="flex gap-2"><span>📧</span><a href="mailto:halo@tanivoice.id" class="hover:text-teal-green transition-colors">halo@tanivoice.id</a></li>
+          <li class="flex gap-2"><span>📱</span><a href="https://wa.me/6281234567890" class="hover:text-teal-green transition-colors">+62 812-3456-7890</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-gray-500 text-xs text-center">© 2026 TaniVoice. Semua hak cipta dilindungi. Dibuat dengan ❤️ di Jawa Timur.</p>
+      <div class="flex items-center gap-3 text-xs text-gray-500">
+        <a href="#" class="hover:text-gray-300 transition-colors">Kebijakan Privasi</a>
+        <span>·</span>
+        <a href="#" class="hover:text-gray-300 transition-colors">Syarat & Ketentuan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     FLOATING WA BUTTON (mobile)
+═══════════════════════════════════════ -->
+<a href="https://wa.me/6281234567890" target="_blank"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-teal-green hover:bg-teal-green-dark text-white rounded-full flex items-center justify-center shadow-2xl shadow-green-400/40 transition-all hover:scale-110 md:hidden pulse-ring">
+  <svg class="w-7 h-7 relative z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.099 1.523 5.818L0 24l6.335-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.213-3.727.885.918-3.629-.234-.373A9.773 9.773 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+</a>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .feature-card, .sdg-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
